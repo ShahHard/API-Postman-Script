@@ -263,8 +263,8 @@ def create_report(collection_id, script_type, apis):
 # ------------------------------
 # UI
 # ------------------------------
-st.set_page_config(page_title="AI SPEC Testing Tool V2", layout="wide")
-st.title("AI-Driven SPEC Testing Tool V2")
+st.set_page_config(page_title="AI SPEC Testing Tool", layout="wide")
+st.title("AI-Driven SPEC Testing Tool")
 
 api_key = st.text_input("Enter Postman API Key", type="password")
 collection_id = st.text_input("Enter Collection ID")
@@ -278,9 +278,9 @@ if st.button("Generate Enterprise AI SPEC Scripts"):
 
         report = create_report(collection_id, script_type, apis)
         st.download_button(
-            "Download AI SPEC Report",
+            "Download SPEC Report",
             data=report,
-            file_name="AI_SPEC_Report_API.xlsx",
+            file_name="SPEC_Report.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         )
     except Exception as e:
